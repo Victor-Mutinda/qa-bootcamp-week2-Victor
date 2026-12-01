@@ -7,13 +7,16 @@ export class SearchPage {
     readonly productNames: Locator;
 
     constructor(readonly page: Page) {
-        this.SearchInputField = page.locator('[data-test="search-query"]');
-        this.SearchButton = page.getByRole("button", { name: "Serch" });
+        this.SearchInputField = page.getByTestId("search-query");
+        // data-test is the same on both sites; the visible label is "Search" or "Serch" (with-bugs)
+        this.SearchButton = page.getByTestId("search-submit");
         this.productNames = page.getByRole("heading", { level: 5 });
     }
 
-    async goto() {
-        await this.page.goto("https://with-bugs.practicesoftwaretesting.com");
+    // Defaults to the with-bugs site so existing tests keep their behaviour.
+    // Pass "/" to use baseURL (the normal site).
+    async goto(url = "https://with-bugs.practicesoftwaretesting.com") {
+        await this.page.goto(url);
     }
 
     async searchProduct(productName: string) {
@@ -33,4 +36,14 @@ export class SearchPage {
                 name.toLowerCase().includes(productName.toLowerCase())
             );
     }
+
+    // Opens the product whose name matches exactly ("Pliers", not "Combination Pliers")
+    async openProduct(productName: string) {
+        await this.productNames.filter({ hasText: exactName(productName) }).click();
+    }
+}
+
+export function exactName(name: string): RegExp {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`^\\s*${escaped}\\s*$`);
 }
