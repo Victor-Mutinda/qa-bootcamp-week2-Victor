@@ -1,7 +1,14 @@
 import { test, expect } from "@playwright/test";
 
 test("C4 Add to a cart", async ({ request }) => {
-    const baseUrl = "https://api.practicesoftwaretesting.com";
+    //const baseUrl = "https://api.practicesoftwaretesting.com";
+
+    const baseUrl = process.env.TOOLSHOP_API_URL;
+
+    if (!baseUrl) {
+    throw new Error("TOOLSHOP_API_URL environment variable is not configured");
+    }
+
     let cartId: string | undefined;
 
     try {
