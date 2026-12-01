@@ -6,7 +6,9 @@ export default defineConfig({
   reporter: "html",
   use: {
     baseURL: process.env.TOOLSHOP_URL ?? "https://practicesoftwaretesting.com",
-    trace: "on"
+    trace: "on",
+    // The Toolshop marks elements with data-test, not Playwright's default data-testid
+    testIdAttribute: "data-test"
   },
   projects: [
     {
