@@ -2,7 +2,7 @@ type UserProfile = {
     id : number,
     username: string,
     settings?: {
-        notifications : boolean 
+        notifications? : boolean 
     }
 
 }
@@ -26,7 +26,7 @@ let annette : UserProfile = {
 let mutinda : UserProfile = {
     id : 3,
     username : "Muthini Mutinda",
-    settings : undefined
+    settings : {}
 }
 
 function isNotified(profile : UserProfile) : boolean {
