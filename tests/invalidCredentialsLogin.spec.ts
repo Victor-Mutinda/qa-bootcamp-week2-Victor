@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test';
 
+//  { page } - used as a built in fixture that gives a fresh isolated browser page for each test it runs
+// if i omit => and start my test block with test("Invalid login" , async function({page}) {} it would run. But omitting the arrow and failing to include the function keyword would also make it fail
+
+
 test("Invalid login" , async({page}) => {
     await page.goto("https://practicesoftwaretesting.com/auth/login");
 
